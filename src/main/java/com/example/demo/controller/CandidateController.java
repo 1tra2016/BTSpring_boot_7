@@ -1,6 +1,7 @@
 package com.example.demo.controller;
 
 import com.example.demo.dto.request.CandidateCreateDTO;
+import com.example.demo.dto.request.CandidateUpdateDTO;
 import com.example.demo.dto.wrapper.ApiResponse;
 import com.example.demo.dto.response.CandidateResponseDTO;
 import com.example.demo.entity.Candidate;
@@ -51,5 +52,19 @@ public class CandidateController {
                 .message("Candidate created successfully")
                 .data(response)
                 .build();
+    }
+
+    @PutMapping("/update/{id}")
+    public ApiResponse<CandidateResponseDTO> updateCandidate(
+            @PathVariable Long id,
+            @Valid @ModelAttribute CandidateUpdateDTO request) {
+
+        CandidateResponseDTO response = candidateService.updateCandidate(id, request);
+
+        return new ApiResponse<>(
+                "SUCCESS",
+                "Candidate updated successfully",
+                response
+        );
     }
 }

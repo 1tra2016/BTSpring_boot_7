@@ -1,6 +1,8 @@
 package com.example.demo.service;
 
 import com.example.demo.dto.request.CandidateCreateDTO;
+import com.example.demo.dto.request.CandidateUpdateDTO;
+import com.example.demo.dto.response.CandidateResponseDTO;
 import com.example.demo.entity.Candidate;
 import com.example.demo.repository.CandidateRepository;
 import lombok.Builder;
@@ -21,6 +23,30 @@ public class CandidateService {
                 .build();
 
         return candidateRepository.save(candidate);
+    }
 
+    public CandidateResponseDTO updateCandidate(Long id, CandidateUpdateDTO request) {
+
+        Candidate candidate = candidateRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Candidate not found"));
+
+        candidate.setAddress(request.getAddress());
+        candidate.setBio(request.getBio());
+
+        Candidate updated = candidateRepository.save(candidate);
+
+        return mapToResponseDTO(updated);
+    }
+
+    private CandidateResponseDTO mapToResponseDTO(Candidate candidate) {
+
+        return new CandidateResponseDTO(
+                candidate.getFullName(),
+                candidate.getEmail(),
+                candidate.getAge(),
+                candidate.getYearsOfExperience(),
+                candidate.getAddress(),
+                candidate.getBio()
+        );
     }
 }

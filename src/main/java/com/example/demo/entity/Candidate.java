@@ -15,7 +15,7 @@ import lombok.*;
 public class Candidate {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private Long id;
 
     @Column(nullable = false,name = "full_name")
     private String fullName;
@@ -24,8 +24,14 @@ public class Candidate {
     private String email;
 
     @Column(nullable = false)
-    private int age;
+    private Integer age;
 
     @Column(nullable = false, name = "years_of_experience" )
-    private int yearsOfExperience;
+    private Integer yearsOfExperience;
+
+    @Column(columnDefinition = "TEXT")
+    private String address;
+
+    @Column(length = 200)
+    private String bio;
 }
