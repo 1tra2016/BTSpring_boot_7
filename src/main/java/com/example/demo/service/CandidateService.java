@@ -20,6 +20,7 @@ public class CandidateService {
                 .email(request.getEmail())
                 .age(request.getAge())
                 .yearsOfExperience(request.getYearsOfExperience())
+                .phone(request.getPhone())
                 .build();
 
         return candidateRepository.save(candidate);
@@ -46,7 +47,8 @@ public class CandidateService {
                 candidate.getAge(),
                 candidate.getYearsOfExperience(),
                 candidate.getAddress(),
-                candidate.getBio()
+                candidate.getBio(),
+                candidate.getPhone()
         );
     }
 }

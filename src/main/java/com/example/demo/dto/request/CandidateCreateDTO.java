@@ -24,4 +24,11 @@ public class CandidateCreateDTO {
     @NotNull(message = "Không được để trống")
     @Min(value= 0,message ="Số năm kinh nghiệm không được âm")
     private Integer yearsOfExperience;
+
+    @Pattern(
+            regexp = "^(03|05|07|08|09)[0-9]{8}$",
+            message = "Số điện thoại không hợp lệ"
+    )
+    @NotNull
+    private String phone;
 }

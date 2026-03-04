@@ -34,4 +34,7 @@ public class Candidate {
 
     @Column(length = 200)
     private String bio;
+
+    @Column(length=10)
+    private String phone;
 }

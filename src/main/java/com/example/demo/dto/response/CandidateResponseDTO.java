@@ -14,4 +14,5 @@ public class CandidateResponseDTO {
     private Integer yearsOfExperience;
     private String address;
     private String bio;
+    private String phone;
 }
